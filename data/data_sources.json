@@ -1,0 +1,32 @@
+[
+  {
+    "name": "USGS EarthExplorer",
+    "type": "DEM (SRTM) & Landsat",
+    "url": "https://earthexplorer.usgs.gov/",
+    "note": "Best free source for SRTM 30m DEMs and Landsat 8/9 imagery."
+  },
+  {
+    "name": "Copernicus Browser",
+    "type": "Sentinel-1 & Sentinel-2",
+    "url": "https://browser.copernicus.eu/",
+    "note": "High-resolution 10m multispectral satellite imagery."
+  },
+  {
+    "name": "Geofabrik (Pakistan OSM)",
+    "type": "Roads, Rivers, Buildings (.shp)",
+    "url": "https://download.geofabrik.de/asia/pakistan.html",
+    "note": "Ready-to-use OpenStreetMap shapefiles for Pakistan."
+  },
+  {
+    "name": "DIVA-GIS",
+    "type": "Country Boundaries & Elevation",
+    "url": "https://diva-gis.org/data",
+    "note": "Quick admin boundaries, roads, and rivers by country."
+  },
+  {
+    "name": "Natural Earth",
+    "type": "Global Vector Basemaps",
+    "url": "https://www.naturalearthdata.com/",
+    "note": "Clean public-domain world/region boundaries."
+  }
+]

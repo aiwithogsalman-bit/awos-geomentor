@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Buffer Analysis",
+    "arcmap": "ArcToolbox → Analysis Tools → Proximity → Buffer → select Input Features → set Distance & Units (Meters) → choose Dissolve Type → OK.",
+    "pro": "Analysis tab → Tools → search 'Buffer' → select Input Features → set Distance & Units → Run."
+  },
+  {
+    "title": "Clip Vector Layers",
+    "arcmap": "ArcToolbox → Analysis Tools → Extract → Clip → Input Features (layer to cut) → Clip Features (boundary) → OK.",
+    "pro": "Analysis tab → Tools → search 'Clip' → set Input & Clip Features → Run."
+  },
+  {
+    "title": "DEM Fill (Watershed Prep)",
+    "arcmap": "ArcToolbox → Spatial Analyst Tools → Hydrology → Fill → Input surface raster (DEM) → save output as dem_fill.tif → OK.",
+    "pro": "Analysis tab → Tools → search 'Fill (Spatial Analyst)' → set Input DEM → save as .tif → Run."
+  },
+  {
+    "title": "Mosaic to New Raster",
+    "arcmap": "ArcToolbox → Data Management Tools → Raster → Raster Dataset → Mosaic To New Raster → add rasters → set Pixel Type (8_BIT_UNSIGNED or 32_BIT_FLOAT) & Bands → OK.",
+    "pro": "Analysis tab → Tools → search 'Mosaic To New Raster' → add rasters → set Number of Bands & Pixel Type → Run."
+  },
+  {
+    "title": "Supervised Classification",
+    "arcmap": "Customize → Toolbars → Image Classification → select Training Sample Manager → draw polygons → Classification → Maximum Likelihood Classification.",
+    "pro": "Imagery tab → Classification Tools → Classification Wizard → select Supervised → create training samples → Run."
+  }
+]

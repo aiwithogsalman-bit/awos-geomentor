@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWOS GeoMentor — ArcMap & ArcGIS Pro AI Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">GIS</div>
+      <div>
+        <h1>AWOS GeoMentor</h1>
+        <span class="subtitle">by AWOS Lab</span>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="segmented" id="versionToggle" title="Switch ArcGIS Version">
+        <button class="seg-btn active" data-version="arcmap">ArcMap 10.x (Py 2.7)</button>
+        <button class="seg-btn" data-version="pro">ArcGIS Pro (Py 3)</button>
+      </div>
+
+      <button class="icon-btn" id="shareScreenBtn" title="Live ArcMap Screen Share">
+        🖥️ <span>Share ArcMap</span>
+      </button>
+
+      <button class="icon-btn" id="voiceCoachBtn" title="Toggle Voice Coach (Read replies aloud)">
+        🔇 <span>Voice Coach</span>
+      </button>
+
+      <button class="icon-btn" id="stopSpeakBtn" style="display:none; border-color:#ef4444; color:#ef4444;">
+        ⏹ Stop
+      </button>
+
+      <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode">🌙</button>
+
+      <button class="icon-btn founder-btn" id="openFounderBtn">
+        <img src="assets/profile.jpg" alt="Muhammad Salman" class="mini-avatar" onerror="this.style.display='none'" />
+        <span>Who Built This</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Workspace -->
+  <main class="workspace">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="mode-box">
+        <label class="section-label">Assistant Mode</label>
+        <select id="modeSelect" class="mode-select">
+          <option value="student">Student Guide Mode (Click Paths)</option>
+          <option value="expert">Expert Automation (Batch ArcPy)</option>
+        </select>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">Quick Practicals</div>
+        <div id="guidesList" class="sidebar-list"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">Esri Error Lookup</div>
+        <div id="errorsList" class="sidebar-list"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">Free DEM & Shapefiles</div>
+        <div id="sourcesList" class="sidebar-list"></div>
+      </div>
+    </aside>
+
+    <!-- Center Chat Panel -->
+    <section class="chat-panel">
+      <div id="chatMessages" class="chat-messages">
+        <div class="message ai">
+          <div class="msg-meta">AWOS GeoMentor • <span id="activeVersionBadge">ArcMap 10.x (Python 2.7)</span></div>
+          <div class="msg-body">
+            Welcome! Ask any question about ArcGIS practicals, paste a screenshot (<code>Ctrl+V</code>), share your live ArcMap screen, or click the mic to talk.
+          </div>
+        </div>
+      </div>
+
+      <!-- Attachment Preview Chip -->
+      <div id="attachmentPreview" class="attachment-preview" style="display:none;">
+        <img id="previewThumb" src="" alt="Screenshot preview" />
+        <span id="previewLabel">Screenshot attached</span>
+        <button id="removeAttachmentBtn" title="Remove">✕</button>
+      </div>
+
+      <!-- Chat Input Bar -->
+      <div class="chat-input-bar">
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden />
+        <button class="tool-btn" id="attachBtn" title="Attach Screenshot (or Ctrl+V)">📎</button>
+        <button class="tool-btn" id="micBtn" title="Voice Input (Speak your question)">🎤</button>
+        <textarea id="userInput" rows="1" placeholder="Ask about a tool, paste an error, or press Ctrl+V for a screenshot..."></textarea>
+        <button id="sendBtn" class="send-btn">Send</button>
+      </div>
+    </section>
+
+    <!-- Right ArcPy Code Viewer -->
+    <aside class="code-panel">
+      <div class="code-header">
+        <div>
+          <span class="section-label" style="margin:0;">ArcPy Script Output</span>
+          <div id="codeVersionLabel" class="code-sub">Python 2.7 (ArcMap 10.x)</div>
+        </div>
+        <button id="copyCodeBtn" class="copy-btn">Copy Code</button>
+      </div>
+      <pre class="code-viewer"><code id="codeOutput"># Your generated arcpy script will appear here.
+# Switch between ArcMap 10.x (Python 2.7) and ArcGIS Pro (Python 3) anytime.</code></pre>
+    </aside>
+  </main>
+
+  <!-- Live Screen Share Floating PiP -->
+  <div id="pipBox" class="pip-box" style="display:none;">
+    <div class="pip-header">
+      <span>🟢 Live ArcMap Screen</span>
+      <button id="closePipBtn" title="Stop Sharing">✕</button>
+    </div>
+    <video id="screenVideo" autoplay playsinline muted></video>
+    <div class="pip-actions">
+      <button id="captureScreenBtn" class="pip-btn primary">Capture & Check Screen</button>
+      <button id="stopShareBtn" class="pip-btn danger">Stop</button>
+    </div>
+  </div>
+
+  <!-- Founder Intro Card Modal -->
+  <div id="founderModal" class="modal-overlay" style="display:none;">
+    <div class="modal-card">
+      <button class="modal-close" id="closeFounderBtn">✕</button>
+      <img src="assets/profile.jpg" alt="Muhammad Salman" class="founder-avatar" onerror="this.src=''" />
+      <h2>Muhammad Salman</h2>
+      <p class="founder-role">Graphic Engineer & Creator of AWOS Lab</p>
+      <p class="founder-bio">
+        Building practical, zero-login AI tools for GIS students, creators, and developers.
+      </p>
+      <div class="founder-links">
+        <a href="https://github.com/aiwithogsalman-bit" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/muhammad-salman-1b3765459" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/awos.lab/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+      <a class="contact-btn" href="mailto:aiwithogsalman@gmail.com?subject=AWOS%20GeoMentor%20Feedback">
+        Report an issue / Contact (aiwithogsalman@gmail.com)
+      </a>
+    </div>
+  </div>
+
+  <!-- Compact Footer -->
+  <footer class="footer">
+    <div class="footer-left">
+      <img src="assets/profile.jpg" alt="Muhammad Salman" class="mini-avatar" onerror="this.style.display='none'" />
+      <span>Built by <strong>Muhammad Salman</strong> — Graphic Engineer & Creator of AWOS Lab</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/aiwithogsalman-bit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/muhammad-salman-1b3765459" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.instagram.com/awos.lab/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="mailto:aiwithogsalman@gmail.com?subject=AWOS%20GeoMentor%20Feedback">Report an issue</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

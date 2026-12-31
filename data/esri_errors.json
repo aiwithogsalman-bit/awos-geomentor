@@ -1,0 +1,37 @@
+[
+  {
+    "code": "ERROR 000732",
+    "title": "Input Features: Dataset does not exist or is not supported",
+    "cause": "Wrong file path, spaces/special characters in folder name, or the shapefile wasn't added properly.",
+    "arcmap": "Rename your folder to remove spaces (e.g., C:\\GIS_Lab\\), refresh Catalog, and re-add the .shp layer before running the tool.",
+    "pro": "Check the Catalog pane path, ensure the layer isn't broken (red exclamation mark), and re-select the input feature class."
+  },
+  {
+    "code": "ERROR 000539",
+    "title": "Invalid field / Error running expression",
+    "cause": "Typo in field name, wrong quotes in Field Calculator, or Python/VBScript parser mismatch.",
+    "arcmap": "In Field Calculator, switch parser to Python, wrap field names in exclamation marks like !Area!, and check field data type.",
+    "pro": "Use Python 3 parser in Calculate Field, wrap field names in !field_name!, and verify no Null values break division."
+  },
+  {
+    "code": "ERROR 010240",
+    "title": "Could not save raster dataset",
+    "cause": "Raster output filename is longer than 13 characters (ESRI GRID limit) or contains spaces/symbols.",
+    "arcmap": "Save the raster with a short name (under 13 chars, no spaces) or add the .tif extension at the end (e.g., dem_fill.tif).",
+    "pro": "Output as a GeoTIFF (.tif) or save inside a File Geodatabase (.gdb) instead of a plain folder."
+  },
+  {
+    "code": "ERROR 000210",
+    "title": "Cannot create output",
+    "cause": "Output file is locked by another layer in ArcMap/Pro, or the target folder has no write permission.",
+    "arcmap": "Remove the existing output layer from Table of Contents, close extra ArcCatalog windows, and save to a new filename.",
+    "pro": "Clear locks by removing the layer from the Map pane or saving to a new output name inside your project .gdb."
+  },
+  {
+    "code": "ERROR 999999",
+    "title": "Something unexpected caused the tool to fail",
+    "cause": "Generic crash from corrupted geometry, mismatched coordinate systems, or temp folder clutter.",
+    "arcmap": "Run Check Geometry → Repair Geometry, project both layers to the same CRS, and disable Background Processing (Geoprocessing → Geoprocessing Options).",
+    "pro": "Run Repair Geometry, match spatial references, and check your scratch workspace folder."
+  }
+]
